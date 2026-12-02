@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Normativa Técnica Electrohuila</title>
+<meta name="description" content="Consulta y búsqueda de las Normas Técnicas para Construcción de Electrohuila S.A. E.S.P.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="#/" aria-label="Inicio">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32"><path d="M17.5 3 7 18h7.2L12 29 25 12.5h-7.6L21 3z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand__text">
+        <strong>Electrohuila</strong>
+        <small>Normas Técnicas para Construcción</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#/" data-nav="buscar">Buscar</a>
+      <a href="#/explorar" data-nav="explorar">Explorar estructura</a>
+      <a href="#/acerca" data-nav="acerca">Acerca</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <h1 class="hero__title">Consulta de normativa técnica</h1>
+    <p class="hero__lead">Busque por código, nombre, sección o contenido entre las normas, planos e índices de construcción de redes de distribución.</p>
+    <form class="search" id="searchForm" role="search" autocomplete="off">
+      <label class="sr-only" for="q">Buscar norma</label>
+      <svg class="search__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.4 1.4-4.24-4.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z" fill="currentColor"/></svg>
+      <input id="q" name="q" type="search" placeholder="Ej.: EH-TRT-015, retenida, cámara de inspección 13.2 kV…" spellcheck="false">
+      <kbd class="search__kbd" aria-hidden="true">/</kbd>
+      <button type="submit" class="search__btn">Buscar</button>
+    </form>
+    <div class="hero__opts">
+      <label class="switch"><input type="checkbox" id="fullText" checked> <span>Buscar también en el contenido de las páginas</span></label>
+      <div class="chips" id="quick" aria-label="Accesos rápidos"></div>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</section>
+
+<main id="main" class="wrap main">
+  <!-- Vista: búsqueda -->
+  <section id="view-buscar" class="view">
+    <div class="layout">
+      <aside class="filters" id="filters" aria-label="Filtros">
+        <div class="filters__head">
+          <h2>Filtros</h2>
+          <button type="button" class="link" id="clearAll">Limpiar todo</button>
+          <button type="button" class="filters__close" id="closeFilters" aria-label="Cerrar filtros">×</button>
+        </div>
+        <div id="facetBox"></div>
+      </aside>
+      <div class="results">
+        <div class="toolbar">
+          <button type="button" class="btn btn--ghost filters-toggle" id="openFilters">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z" fill="currentColor"/></svg> Filtros <span class="badge" id="filterCount" hidden></span>
+          </button>
+          <p class="toolbar__count" id="count" aria-live="polite"></p>
+          <div class="toolbar__right">
+            <label class="sr-only" for="sort">Ordenar</label>
+            <select id="sort">
+              <option value="rel">Relevancia</option>
+              <option value="doc">Orden del documento</option>
+              <option value="code">Código (A–Z)</option>
+              <option value="name">Nombre (A–Z)</option>
+            </select>
+            <div class="seg" role="group" aria-label="Vista">
+              <button type="button" data-view="list" aria-pressed="true" title="Lista">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" fill="currentColor"/></svg></button>
+              <button type="button" data-view="grid" aria-pressed="false" title="Cuadrícula">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z" fill="currentColor"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="active-filters" id="activeFilters"></div>
+        <ol class="cards" id="list"></ol>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vista: explorar -->
+  <section id="view-explorar" class="view" hidden>
+    <div class="explore-head">
+      <h2>Estructura de la normativa</h2>
+      <p>Organización según los capítulos, niveles de tensión e índices de contenido del documento original.</p>
+    </div>
+    <div id="tree" class="tree"></div>
+  </section>
+
+  <!-- Vista: detalle -->
+  <section id="view-norma" class="view" hidden>
+    <div id="detail"></div>
+  </section>
+
+  <!-- Vista: acerca -->
+  <section id="view-acerca" class="view prose" hidden>
+    <h2>Acerca de este portal</h2>
+    <p>Este portal organiza y presenta la información contenida en el documento <em id="srcName"></em> para facilitar su búsqueda y consulta. Los códigos, nombres, títulos y descripciones se muestran tal como aparecen en el documento original, sin modificaciones.</p>
+    <h3>De dónde sale cada dato</h3>
+    <ul>
+      <li><strong>Código y nombre:</strong> cuando la norma aparece en un índice de contenido (documentos con código terminado en <code>-000</code>), se toman de la columna <em>Código</em> y <em>Descripción Estructura</em> de ese índice. En los demás casos se toman del rótulo de la propia norma.</li>
+      <li><strong>Rótulo:</strong> código, título y número de página tal como aparecen en el cuadro de rótulo de cada hoja (Elaboró, Revisó, Aprobó, Fecha de aprobación, Página).</li>
+      <li><strong>Capítulo, nivel de tensión y sección:</strong> según las portadas de capítulo y las portadas de cada índice de contenido.</li>
+      <li><strong>Tema (puesta a tierra):</strong> según la tabla del Capítulo de Sistema de puesta a tierra incluida en la norma EH-NTC-001.</li>
+    </ul>
+    <p>Cuando el código o el nombre del índice difiere del que figura en el rótulo del plano, se muestran ambos para que pueda contrastarlos con el original. Cada ficha incluye el PDF con las páginas originales de la norma.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>Electrificadora del Huila S.A. E.S.P. · Normas Técnicas para Construcción</p>
+    <p class="muted" id="footSrc"></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data/normas.js"></script>
+<script src="data/miniaturas.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
