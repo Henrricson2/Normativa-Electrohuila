@@ -268,4 +268,38 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
   .kv{grid-template-columns:minmax(0,1fr)}
   .kv dt{margin-top:6px}
 }
+/* ---------- Celulares y tablets ---------- */
+.viewer__mobile{display:none}
+@media (hover:none) and (pointer:coarse){
+  /* Los navegadores móviles no muestran PDFs dentro de la página: se ofrece abrirlo aparte */
+  .viewer iframe{display:none}
+  .viewer__mobile{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px;text-decoration:none;background:var(--surface-2)}
+  .viewer__mobile img{width:min(100%,420px);height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+  .viewer__mobile .btn{width:min(100%,420px);justify-content:center}
+}
+@media (max-width:900px){
+  body[data-view="explorar"] .hero,body[data-view="acerca"] .hero{display:none}
+  .chap>summary{flex-wrap:wrap;gap:4px 12px}
+  .chap__num{min-width:0;width:100%}
+  .footer__inner{flex-direction:column}
+}
+@media (max-width:640px){
+  .hero{padding-block:18px 16px}
+  .hero__title{font-size:24px;margin-bottom:14px}
+  .hero__lead{display:none}
+  .hero__opts{gap:10px;margin-top:10px}
+  .hero__opts .switch{font-size:14px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chips>*{flex:none}
+  .stats{display:none}
+  .main{padding-top:16px}
+  .chap>summary{padding:14px}
+  .chap__name{font-size:17px}
+  .chap__body{padding:6px 14px 14px}
+  .viewer__bar{flex-wrap:wrap}
+}
+@media (max-width:380px){
+  .nav__long{display:none}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

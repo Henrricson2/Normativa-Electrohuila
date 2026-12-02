@@ -265,7 +265,11 @@
         return '<a href="#/norma/' + encodeURIComponent(x.id) + '"><span class="code">' + esc(x.codigo) + '</span><span>' + esc(x.nombre) + '</span></a>';
       }).join('') + '</div></section>' : '') +
       '</div>' +
-      (pdf ? '<div class="viewer"><div class="viewer__bar"><span id="viewerLabel">Hoja 1 · página ' + d.pIni + ' del documento</span><a href="' + pdf + '" target="_blank" rel="noopener">Pantalla completa ↗</a></div><iframe id="pdfFrame" title="Vista del PDF de ' + esc(d.codigo) + '" src="' + pdf + '#page=1&view=FitH"></iframe></div>' : '') +
+      (pdf ? '<div class="viewer"><div class="viewer__bar"><span id="viewerLabel">Hoja 1 · página ' + d.pIni + ' del documento</span><a href="' + pdf + '" target="_blank" rel="noopener">Pantalla completa ↗</a></div><iframe id="pdfFrame" title="Vista del PDF de ' + esc(d.codigo) + '" src="' + pdf + '#page=1&view=FitH"></iframe>' +
+        '<a class="viewer__mobile" href="' + pdf + '" target="_blank" rel="noopener">' +
+          ((window.EH_THUMBS || {})[d.id] ? '<img src="' + window.EH_THUMBS[d.id] + '" alt="">' : '') +
+          '<span class="btn btn--primary">Abrir PDF (' + d.hojas.length + (d.hojas.length === 1 ? ' hoja' : ' hojas') + ')</span>' +
+        '</a></div>' : '') +
       '</div>';
     window.scrollTo(0, 0);
   }
@@ -328,6 +332,7 @@
     ['buscar', 'explorar', 'norma', 'acerca'].forEach(function (v) { $('#view-' + v).hidden = v !== view; });
     $$('.nav a').forEach(function (a) { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $('#hero').hidden = view === 'norma';
+    document.body.setAttribute('data-view', view);
     if (view !== 'norma') document.title = 'Normativa Técnica Electrohuila';
     if (view === 'buscar') {
       var qs = h.indexOf('?') !== -1 ? h.slice(h.indexOf('?') + 1) : '';
